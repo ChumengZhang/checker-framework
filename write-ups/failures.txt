@@ -1,0 +1,58 @@
+FAILURES: What Did Not Work Well When Using LLM Support
+========================================================
+
+1. TEST EXECUTION BLOCKED
+   - Java was not installed/configured on the system
+   - Unable to run ./gradlew commands to compile and test the implementation
+   - Could not verify that the test actually passes with the new implementation
+   - No ability to see actual error messages produced by the checker
+   - Cannot confirm that error message keys match between messages.properties and visitor code
+
+2. GIT REPOSITORY ISSUE
+   - Attempted to create a branch "issue-3221" but the directory was not a git repository
+   - The downloaded checker-framework-master appears to be an extracted archive, not a cloned repo
+   - Task asked for a branch to be created, but this was not possible
+   - Cancelled this TODO item as it was infeasible
+
+3. MISSING VERIFICATION STEPS
+   - Could not verify the type hierarchy is correctly recognized by the framework
+   - Unable to check if @BitPattern is properly integrated with the qualifier hierarchy
+   - No way to test edge cases or see if there are any runtime issues
+   - Cannot verify that Double.doubleToLongBits() etc. return types need stub file updates
+
+4. INCOMPLETE STUB FILE UPDATES
+   - Did not add @BitPattern annotations to JDK stubs for methods like:
+     * Double.doubleToLongBits()
+     * Double.doubleToRawLongBits()
+     * Float.floatToIntBits()
+     * Float.floatToRawIntBits()
+   - The test expects these methods to return @BitPattern, but stub files were not updated
+   - This will likely cause test failures when the stub files are needed
+
+5. DOCUMENTATION NOT UPDATED
+   - Did not update the Checker Framework manual (docs/manual/signedness-checker.tex)
+   - The manual should document @BitPattern as a new qualifier
+   - No updates to the type hierarchy diagram
+   - Missing usage examples for @BitPattern in documentation
+
+6. INTEGRATION TESTING UNCERTAINTY
+   - Unknown if the qualifier polymorphism works correctly with @BitPattern
+   - Uncertain about interaction with @PolySigned
+   - No verification of how @BitPattern interacts with type inference
+   - Unknown if dataflow analysis handles @BitPattern correctly
+
+7. COMPARISON OPERATIONS NOT EXPLICITLY ADDRESSED
+   - Did not explicitly handle comparison operations (<, >, <=, >=, ==, !=) for @BitPattern
+   - Test file doesn't include comparisons, so behavior is undefined
+   - Should comparisons be allowed or forbidden for bit patterns?
+
+8. NO REGRESSION TESTING
+   - Could not run existing Signedness Checker tests to ensure no regressions
+   - Changes to SignednessBottom might affect other parts of the type system
+   - No way to verify that existing tests still pass
+
+9. MISSING IMPLEMENTATION DETAILS
+   - No updates to potential stub files in checker/src/main/java/org/checkerframework/checker/signedness/
+   - junit-assertions.astub might need updates if asserting on bit patterns
+   - Unclear if TreeAnnotator needs updates for auto-typing certain expressions as @BitPattern
+
